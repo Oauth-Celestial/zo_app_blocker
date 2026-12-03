@@ -1,0 +1,20 @@
+name: Trigger Software Factory
+
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  dispatch:
+    if: github.event.label.name == 'ready'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch to Software Factory
+        env:
+          GH_TOKEN: ${{ secrets.FACTORY_GITHUB_TOKEN }}
+        run: |
+          gh api repos/Oauth-Celestial/Software-factory/dispatches \
+            -f event_type="factory-issue" \
+            -f client_payload[repo]="${{ github.repository }}" \
+            -F client_payload[issue_number]=${{ github.event.issue.number }} \
+            -f client_payload[actor]="${{ github.actor }}"
