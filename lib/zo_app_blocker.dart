@@ -22,7 +22,6 @@ class ZoAppBlocker {
 
   bool get _isNotSupported {
     if (kIsWeb || !Platform.isAndroid) {
-      print('zo_app_blocker is not supported on this platform');
       return true;
     }
     return false;
